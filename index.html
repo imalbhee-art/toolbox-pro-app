@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ToolBox Pro — Free All-in-One Online Micro-Tools</title>
+  <meta name="description" content="Free, fast, privacy-first online tools: Image Resizer & WebP Converter, YouTube Thumbnail Downloader & Tag Generator, Loan/Discount/BMI Calculators, and Word Counter." />
+  <meta name="keywords" content="image resizer, webp converter, youtube thumbnail downloader, youtube tag generator, loan calculator, bmi calculator, word counter, online tools" />
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle custom scrollbar & transitions */
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .ad-zone {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(99, 102, 241, 0.04),
+        rgba(99, 102, 241, 0.04) 8px,
+        transparent 8px,
+        transparent 16px
+      );
+    }
+    .dark .ad-zone {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(99, 102, 241, 0.08),
+        rgba(99, 102, 241, 0.08) 8px,
+        transparent 8px,
+        transparent 16px
+      );
+    }
+    /* Custom range slider */
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #4f46e5;
+      cursor: pointer;
+      border: 2px solid #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container (No alert() used) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#top" onclick="showMainView(); return false;" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-sm shadow-brand-600/30 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">ToolBox <span class="text-brand-600 dark:text-brand-500">Pro</span></span>
+          <span class="hidden sm:block text-[10px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">Free Online Tools</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
+        <button onclick="switchMainTab('image')" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-600 dark:hover:text-white transition">Image Tools</button>
+        <button onclick="switchMainTab('youtube')" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-600 dark:hover:text-white transition">YouTube Tools</button>
+        <button onclick="switchMainTab('calculators')" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-600 dark:hover:text-white transition">Calculators</button>
+        <button onclick="switchMainTab('text')" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-brand-600 dark:hover:text-white transition">Text Tools</button>
+        <span class="h-4 w-px bg-slate-200 dark:bg-slate-700 mx-1"></span>
+        <button onclick="openLegalModal('about')" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">About</button>
+        <button onclick="openLegalModal('contact')" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Contact</button>
+        <button onclick="openLegalModal('privacy')" class="px-3 py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Privacy</button>
+      </nav>
+
+      <!-- Right Controls: Dark Mode & Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:border-brand-500 transition">
+          <!-- Sun Icon -->
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <!-- Moon Icon -->
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-1 text-sm font-medium">
+      <button onclick="switchMainTab('image'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Image Tools</button>
+      <button onclick="switchMainTab('youtube'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">YouTube Tools</button>
+      <button onclick="switchMainTab('calculators'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Calculators</button>
+      <button onclick="switchMainTab('text'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Text Tools</button>
+      <div class="border-t border-slate-200 dark:border-slate-800 my-2 pt-2 flex gap-2">
+        <button onclick="openLegalModal('about'); toggleMobileMenu()" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs">About</button>
+        <button onclick="openLegalModal('contact'); toggleMobileMenu()" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs">Contact</button>
+        <button onclick="openLegalModal('privacy'); toggleMobileMenu()" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs">Privacy</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main id="top" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- Top AdSense Banner Placeholder -->
+    <div class="mb-6 w-full rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 ad-zone py-3 px-4 flex flex-col items-center justify-center text-center min-h-[90px]">
+      <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500">Advertisement — Google AdSense (728×90 Leaderboard)</span>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Responsive display ad unit placeholder. Paste your AdSense script inside this container after approval.</p>
+    </div>
+
+    <!-- Hero Intro -->
+    <section class="text-center max-w-3xl mx-auto mb-8">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-600/15 text-brand-700 dark:text-brand-400 text-xs font-semibold mb-4 border border-brand-100 dark:border-brand-600/30">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        100% Free • No Sign-Up • Runs Locally in Your Browser
+      </div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+        All-in-One <span class="text-brand-600 dark:text-brand-500">Online Micro-Tools</span> for Creators & Everyday Work
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+        Resize & convert images to WebP, grab YouTube HD thumbnails, generate SEO tags, calculate loans & BMI, and edit text — instantly with zero server uploads.
+      </p>
+    </section>
+
+    <!-- Primary Tool Category Selector Tabs -->
+    <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8" role="tablist">
+      <button id="tab-btn-image" onclick="switchMainTab('image')" class="main-tab-btn px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl font-semibold text-sm flex items-center gap-2 transition shadow-sm bg-brand-600 text-white border border-brand-600">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        Image Tools
+      </button>
+      <button id="tab-btn-youtube" onclick="switchMainTab('youtube')" class="main-tab-btn px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl font-semibold text-sm flex items-center gap-2 transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-brand-500">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+        YouTube Tools
+      </button>
+      <button id="tab-btn-calculators" onclick="switchMainTab('calculators')" class="main-tab-btn px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl font-semibold text-sm flex items-center gap-2 transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-brand-500">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+        Calculators
+      </button>
+      <button id="tab-btn-text" onclick="switchMainTab('text')" class="main-tab-btn px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl font-semibold text-sm flex items-center gap-2 transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-brand-500">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7"/></svg>
+        Text Tools
+      </button>
+    </div>
+
+    <!-- Layout Grid: Active Tool + Sidebar Ad -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Active Tool Workspace (9 cols on desktop) -->
+      <div class="lg:col-span-9 space-y-6">
+
+        <!-- =========================================================
+             1. IMAGE TOOLS: Resizer, Compressor & WebP Converter
+        ========================================================== -->
+        <section id="panel-image" class="tool-panel bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-7">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 border-b border-slate-200 dark:border-slate-800 mb-6">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900 dark:text-white">Image Resizer, Compressor & WebP Converter</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Convert PNG/JPG to WebP, resize dimensions, and compress file size directly in your browser.</p>
+            </div>
+            <span class="self-start sm:self-center text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20">Privacy-Safe</span>
+          </div>
+
+          <!-- Dropzone -->
+          <div id="img-dropzone" class="relative border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-8 text-center cursor-pointer hover:border-brand-500 dark:hover:border-brand-500 hover:bg-brand-50/40 dark:hover:bg-brand-600/5 transition">
+            <input id="img-file-input" type="file" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-brand-50 dark:bg-brand-600/15 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-3">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+            </div>
+            <p class="font-semibold text-slate-800 dark:text-slate-100">Click to upload or drag & drop an image</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Supports PNG, JPG, JPEG, WebP, GIF</p>
+          </div>
+
+          <!-- Image Editor Controls (Shown after upload) -->
+          <div id="img-workspace" class="hidden mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Preview -->
+            <div class="space-y-3">
+              <div class="bg-slate-100 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 p-3 flex items-center justify-center min-h-[220px] max-h-[320px] overflow-hidden">
+                <img id="img-preview" alt="Image Preview" class="max-h-[290px] w-auto object-contain rounded-lg" />
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/60 px-3 py-2 rounded-lg">
+                <span>Original: <strong id="img-orig-dims">—</strong></span>
+                <span>Size: <strong id="img-orig-size">—</strong></span>
+              </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="space-y-4">
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Width (px)</label>
+                  <input id="img-width" type="number" min="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Height (px)</label>
+                  <input id="img-height" type="number" min="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                </div>
+              </div>
+
+              <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer">
+                <input id="img-aspect" type="checkbox" checked class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500" />
+                Maintain aspect ratio
+              </label>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Output Format</label>
+                <select id="img-format" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                  <option value="image/webp">WebP (Smallest & Modern)</option>
+                  <option value="image/jpeg">JPEG (Best for Photos)</option>
+                  <option value="image/png">PNG (Lossless / Transparent)</option>
+                </select>
+              </div>
+
+              <div id="img-quality-wrap">
+                <div class="flex justify-between text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
+                  <label for="img-quality">Compression Quality</label>
+                  <span id="img-quality-val" class="text-brand-600 dark:text-brand-400">80%</span>
+                </div>
+                <input id="img-quality" type="range" min="10" max="100" value="80" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer" />
+              </div>
+
+              <!-- Live Output Estimate -->
+              <div class="flex items-center justify-between p-3 rounded-xl bg-brand-50 dark:bg-brand-600/10 border border-brand-100 dark:border-brand-600/20">
+                <div class="text-xs">
+                  <span class="text-slate-500 dark:text-slate-400 block">Estimated Output Size</span>
+                  <strong id="img-new-size" class="text-sm text-slate-900 dark:text-white">—</strong>
+                </div>
+                <span id="img-savings-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400">0% saved</span>
+              </div>
+
+              <button id="img-download-btn" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm shadow-brand-600/25 transition flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                Process & Download Image
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             2. YOUTUBE CREATOR TOOLS
+        ========================================================== -->
+        <section id="panel-youtube" class="tool-panel hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-7">
+          <div class="pb-4 border-b border-slate-200 dark:border-slate-800 mb-5">
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">YouTube Creator Tools</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Download full-HD thumbnails or generate high-SEO tags for your videos.</p>
+          </div>
+
+          <!-- Sub Tabs -->
+          <div class="flex gap-2 mb-6 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl w-fit">
+            <button id="yt-tab-thumb" onclick="switchSubTab('yt', 'thumb')" class="yt-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-brand-600 dark:text-white shadow-sm transition">Thumbnail Downloader</button>
+            <button id="yt-tab-tags" onclick="switchSubTab('yt', 'tags')" class="yt-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">SEO Tag Generator</button>
+          </div>
+
+          <!-- Tab A: Thumbnail Downloader -->
+          <div id="yt-panel-thumb" class="yt-sub-panel space-y-5">
+            <div class="flex flex-col sm:flex-row gap-3">
+              <input id="yt-url-input" type="url" placeholder="Paste YouTube URL (e.g., https://www.youtube.com/watch?v=...)" class="flex-1 px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              <button onclick="fetchYouTubeThumbnails()" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition shrink-0">Get Thumbnails</button>
+            </div>
+            <div id="yt-thumb-results" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+            <p id="yt-thumb-error" class="hidden text-sm text-rose-600 dark:text-rose-400 font-medium"></p>
+          </div>
+
+          <!-- Tab B: SEO Tag Generator -->
+          <div id="yt-panel-tags" class="yt-sub-panel hidden space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Video Topic / Main Keyword</label>
+                <input id="yt-keyword-input" type="text" placeholder="e.g., AI Video Editing Tutorial" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Niche</label>
+                <select id="yt-niche-select" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                  <option value="general">General</option>
+                  <option value="music">Music & Lofi</option>
+                  <option value="tech">Tech & AI</option>
+                  <option value="tutorial">Tutorial / How-To</option>
+                  <option value="gaming">Gaming</option>
+                </select>
+              </div>
+            </div>
+            <button onclick="generateYouTubeTags()" class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition">Generate SEO Tags</button>
+
+            <div id="yt-tags-output" class="hidden space-y-4">
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Comma-Separated Video Tags</label>
+                  <button onclick="copyElementText('yt-tags-text', 'Tags copied!')" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">Copy Tags</button>
+                </div>
+                <textarea id="yt-tags-text" rows="4" readonly class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none"></textarea>
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Trending Hashtags</label>
+                  <button onclick="copyElementText('yt-hashtags-text', 'Hashtags copied!')" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">Copy Hashtags</button>
+                </div>
+                <input id="yt-hashtags-text" type="text" readonly class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             3. CALCULATORS SUITE: Loan, Discount, BMI
+        ========================================================== -->
+        <section id="panel-calculators" class="tool-panel hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-7">
+          <div class="pb-4 border-b border-slate-200 dark:border-slate-800 mb-5">
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">Online Calculators Suite</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Accurate, instant calculators for loans, shopping discounts, and health metrics.</p>
+          </div>
+
+          <!-- Sub Tabs -->
+          <div class="flex flex-wrap gap-2 mb-6 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl w-fit">
+            <button id="calc-tab-loan" onclick="switchSubTab('calc', 'loan')" class="calc-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-brand-600 dark:text-white shadow-sm transition">Loan / Mortgage</button>
+            <button id="calc-tab-discount" onclick="switchSubTab('calc', 'discount')" class="calc-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">Discount</button>
+            <button id="calc-tab-bmi" onclick="switchSubTab('calc', 'bmi')" class="calc-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">BMI</button>
+          </div>
+
+          <!-- Tab A: Loan / Mortgage Calculator -->
+          <div id="calc-panel-loan" class="calc-sub-panel grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Loan Amount ($)</label>
+                <input id="loan-amount" type="number" value="250000" min="1" oninput="calculateLoan()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Annual Interest Rate (%)</label>
+                <input id="loan-rate" type="number" step="0.1" value="6.5" min="0" oninput="calculateLoan()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Loan Term (Years)</label>
+                <input id="loan-years" type="number" value="30" min="1" max="50" oninput="calculateLoan()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 flex flex-col justify-between space-y-4">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Monthly Payment</span>
+                <p id="loan-monthly" class="text-3xl font-extrabold text-brand-600 dark:text-brand-400 mt-1">$1,580.17</p>
+              </div>
+              <div class="grid grid-cols-2 gap-3 text-sm">
+                <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                  <span class="text-xs text-slate-500 dark:text-slate-400 block">Total Interest</span>
+                  <strong id="loan-interest" class="text-slate-900 dark:text-white">$318,861</strong>
+                </div>
+                <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                  <span class="text-xs text-slate-500 dark:text-slate-400 block">Total Payment</span>
+                  <strong id="loan-total" class="text-slate-900 dark:text-white">$568,861</strong>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-medium mb-1">
+                  <span class="text-brand-600 dark:text-brand-400">Principal: <span id="loan-p-pct">44%</span></span>
+                  <span class="text-amber-600 dark:text-amber-400">Interest: <span id="loan-i-pct">56%</span></span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-amber-400 overflow-hidden flex">
+                  <div id="loan-bar-principal" class="h-full bg-brand-600 transition-all duration-300" style="width: 44%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab B: Discount Calculator -->
+          <div id="calc-panel-discount" class="calc-sub-panel hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Original Price ($)</label>
+                <input id="disc-price" type="number" value="120" min="0" step="0.01" oninput="calculateDiscount()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Discount (%)</label>
+                <input id="disc-pct" type="number" value="25" min="0" max="100" oninput="calculateDiscount()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Sales Tax (%) — Optional</label>
+                <input id="disc-tax" type="number" value="0" min="0" step="0.1" oninput="calculateDiscount()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+              </div>
+            </div>
+            <div class="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 flex flex-col justify-center space-y-4">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Final Price</span>
+                <p id="disc-final" class="text-3xl font-extrabold text-brand-600 dark:text-brand-400 mt-1">$90.00</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 flex items-center justify-between">
+                <span class="text-sm font-medium text-emerald-800 dark:text-emerald-300">Total You Save</span>
+                <strong id="disc-saved" class="text-lg font-bold text-emerald-700 dark:text-emerald-400">$30.00</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab C: BMI Calculator -->
+          <div id="calc-panel-bmi" class="calc-sub-panel hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-4">
+              <div class="flex gap-2 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl w-fit text-xs font-semibold">
+                <button id="bmi-unit-metric" onclick="setBmiUnit('metric')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-brand-600 dark:text-white shadow-sm">Metric (kg / cm)</button>
+                <button id="bmi-unit-imperial" onclick="setBmiUnit('imperial')" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300">Imperial (lbs / ft)</button>
+              </div>
+
+              <div id="bmi-metric-fields" class="space-y-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Weight (kg)</label>
+                  <input id="bmi-weight-kg" type="number" value="70" min="1" oninput="calculateBMI()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Height (cm)</label>
+                  <input id="bmi-height-cm" type="number" value="175" min="1" oninput="calculateBMI()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+                </div>
+              </div>
+
+              <div id="bmi-imperial-fields" class="hidden space-y-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Weight (lbs)</label>
+                  <input id="bmi-weight-lbs" type="number" value="154" min="1" oninput="calculateBMI()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Height (ft)</label>
+                    <input id="bmi-height-ft" type="number" value="5" min="1" oninput="calculateBMI()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Height (in)</label>
+                    <input id="bmi-height-in" type="number" value="9" min="0" max="11" oninput="calculateBMI()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 flex flex-col justify-center space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Your BMI Score</span>
+                  <p id="bmi-score" class="text-4xl font-extrabold text-slate-900 dark:text-white mt-1">22.9</p>
+                </div>
+                <span id="bmi-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400">Normal Weight</span>
+              </div>
+              <div class="space-y-1.5">
+                <div class="relative w-full h-3 rounded-full overflow-hidden flex">
+                  <div class="w-[18%] bg-sky-400" title="Underweight"></div>
+                  <div class="w-[27%] bg-emerald-500" title="Normal"></div>
+                  <div class="w-[22%] bg-amber-400" title="Overweight"></div>
+                  <div class="w-[33%] bg-rose-500" title="Obese"></div>
+                  <div id="bmi-marker" class="absolute top-0 bottom-0 w-1.5 bg-slate-900 dark:bg-white shadow" style="left: 38%;"></div>
+                </div>
+                <div class="flex justify-between text-[10px] font-medium text-slate-500 dark:text-slate-400">
+                  <span>15</span><span>18.5</span><span>25</span><span>30</span><span>40+</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             4. TEXT TOOLS: Word Counter & Case Converter
+        ========================================================== -->
+        <section id="panel-text" class="tool-panel hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-7">
+          <div class="pb-4 border-b border-slate-200 dark:border-slate-800 mb-5">
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white">Word Counter & Case Converter</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Analyze your writing in real time and convert text formatting with one click.</p>
+          </div>
+
+          <!-- Live Stats Bar -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5 mb-4">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
+              <strong id="stat-words" class="block text-lg font-extrabold text-brand-600 dark:text-brand-400">0</strong>
+              <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Words</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
+              <strong id="stat-chars" class="block text-lg font-extrabold text-slate-900 dark:text-white">0</strong>
+              <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Characters</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
+              <strong id="stat-nospaces" class="block text-lg font-extrabold text-slate-900 dark:text-white">0</strong>
+              <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">No Spaces</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
+              <strong id="stat-sentences" class="block text-lg font-extrabold text-slate-900 dark:text-white">0</strong>
+              <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Sentences</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
+              <strong id="stat-paragraphs" class="block text-lg font-extrabold text-slate-900 dark:text-white">0</strong>
+              <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Paragraphs</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
+              <strong id="stat-readtime" class="block text-lg font-extrabold text-emerald-600 dark:text-emerald-400">0m</strong>
+              <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Read Time</span>
+            </div>
+          </div>
+
+          <textarea id="text-input" rows="8" oninput="updateTextStats()" placeholder="Paste or type your text here to count words, characters, and convert case..." class="w-full p-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-brand-500 mb-4"></textarea>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="transformText('upper')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white transition">UPPERCASE</button>
+            <button onclick="transformText('lower')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white transition">lowercase</button>
+            <button onclick="transformText('title')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white transition">Title Case</button>
+            <button onclick="transformText('sentence')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white transition">Sentence case</button>
+            <button onclick="transformText('spaces')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white transition">Remove Extra Spaces</button>
+            <button onclick="copyElementText('text-input', 'Text copied to clipboard!')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700 transition">Copy Text</button>
+            <button onclick="transformText('clear')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-600 hover:text-white transition ml-auto">Clear</button>
+          </div>
+        </section>
+
+        <!-- Mid-Page AdSense Placeholder -->
+        <div class="w-full rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 ad-zone py-6 px-4 flex flex-col items-center justify-center text-center min-h-[120px]">
+          <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500">Advertisement — Google AdSense (In-Article / Responsive)</span>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Non-intrusive native display ad placement.</p>
+        </div>
+
+        <!-- SEO Content / Feature Highlights (Helps AdSense Approval) -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5">
+            <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">100% Browser-Based Privacy</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Your images, text, and calculations never leave your device. Everything runs locally using modern HTML5 APIs for maximum security.</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5">
+            <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">Optimized for Speed</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">No heavy server queues or slow uploads. Convert PNG to WebP, grab HD YouTube thumbnails, and crunch mortgage numbers instantaneously.</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5">
+            <h3 class="font-bold text-slate-900 dark:text-white mb-1.5">Always Free Forever</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">ToolBox Pro is supported by non-intrusive advertising so every utility remains completely free with no account required.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sidebar Ad & Quick Links (3 cols on desktop) -->
+      <aside class="lg:col-span-3 space-y-6">
+        <div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 ad-zone p-4 flex flex-col items-center justify-center text-center min-h-[280px]">
+          <span class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500">Advertisement</span>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Google AdSense<br/>300×250 Medium Rectangle</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3">Popular Tools</h3>
+          <ul class="space-y-2 text-xs font-medium text-slate-600 dark:text-slate-300">
+            <li><button onclick="switchMainTab('image')" class="hover:text-brand-600 dark:hover:text-brand-400 transition">→ PNG/JPG to WebP Converter</button></li>
+            <li><button onclick="switchMainTab('youtube'); switchSubTab('yt','thumb')" class="hover:text-brand-600 dark:hover:text-brand-400 transition">→ YouTube Thumbnail Downloader</button></li>
+            <li><button onclick="switchMainTab('youtube'); switchSubTab('yt','tags')" class="hover:text-brand-600 dark:hover:text-brand-400 transition">→ YouTube SEO Tag Generator</button></li>
+            <li><button onclick="switchMainTab('calculators'); switchSubTab('calc','loan')" class="hover:text-brand-600 dark:hover:text-brand-400 transition">→ Loan & Mortgage Calculator</button></li>
+            <li><button onclick="switchMainTab('calculators'); switchSubTab('calc','bmi')" class="hover:text-brand-600 dark:hover:text-brand-400 transition">→ BMI Health Calculator</button></li>
+            <li><button onclick="switchMainTab('text')" class="hover:text-brand-600 dark:hover:text-brand-400 transition">→ Word Counter & Case Converter</button></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-12 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <div class="text-center md:text-left">
+        <strong class="text-slate-800 dark:text-slate-200">ToolBox Pro</strong> — © <span id="footer-year"></span> All rights reserved. Free browser-based utilities.
+      </div>
+      <div class="flex flex-wrap justify-center gap-4 font-medium">
+        <button onclick="switchMainTab('image')" class="hover:text-brand-600 transition">Image Tools</button>
+        <button onclick="switchMainTab('youtube')" class="hover:text-brand-600 transition">YouTube Tools</button>
+        <button onclick="switchMainTab('calculators')" class="hover:text-brand-600 transition">Calculators</button>
+        <button onclick="switchMainTab('text')" class="hover:text-brand-600 transition">Text Tools</button>
+        <button onclick="openLegalModal('about')" class="hover:text-brand-600 transition">About Us</button>
+        <button onclick="openLegalModal('contact')" class="hover:text-brand-600 transition">Contact Us</button>
+        <button onclick="openLegalModal('privacy')" class="hover:text-brand-600 transition">Privacy Policy</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mandatory Legal & Info Modal (About, Contact, Privacy Policy) -->
+  <div id="legal-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h3 id="modal-title" class="text-lg font-bold text-slate-900 dark:text-white">About Us</h3>
+        <button onclick="closeLegalModal()" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 overflow-y-auto text-sm text-slate-600 dark:text-slate-300 space-y-4 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Application JavaScript -->
+  <script>
+    // Init year & theme
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    const htmlEl = document.documentElement;
+    if (localStorage.getItem('tb-theme') === 'dark') {
+      htmlEl.classList.add('dark');
+    }
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('tb-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+    document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+
+    // Toast notification helper (replaces alert)
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const color = type === 'error' ? 'bg-rose-600' : 'bg-slate-900 dark:bg-brand-600';
+      toast.className = `${color} text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg pointer-events-auto transition-all duration-300`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 2500);
+    }
+
+    // Clipboard helper using execCommand fallback
+    function copyElementText(id, msg) {
+      const el = document.getElementById(id);
+      if (!el || !el.value) {
+        showToast('Nothing to copy!', 'error');
+        return;
+      }
+      el.select();
+      el.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast(msg || 'Copied to clipboard!');
+      } catch (err) {
+        showToast('Copy failed. Please copy manually.', 'error');
+      }
+      window.getSelection().removeAllRanges();
+    }
+
+    // Main tab switcher
+    function showMainView() {
+      closeLegalModal();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function switchMainTab(tab) {
+      document.querySelectorAll('.tool-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`panel-${tab}`).classList.remove('hidden');
+
+      document.querySelectorAll('.main-tab-btn').forEach(btn => {
+        btn.className = 'main-tab-btn px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl font-semibold text-sm flex items-center gap-2 transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-brand-500';
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tab}`);
+      activeBtn.className = 'main-tab-btn px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl font-semibold text-sm flex items-center gap-2 transition shadow-sm bg-brand-600 text-white border border-brand-600';
+
+      document.getElementById(`panel-${tab}`).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // Sub-tab switcher (YouTube & Calculators)
+    function switchSubTab(group, tab) {
+      document.querySelectorAll(`.${group}-sub-panel`).forEach(p => p.classList.add('hidden'));
+      document.getElementById(`${group}-panel-${tab}`).classList.remove('hidden');
+
+      document.querySelectorAll(`.${group}-sub-btn`).forEach(b => {
+        b.className = `${group}-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition`;
+      });
+      document.getElementById(`${group}-tab-${tab}`).className = `${group}-sub-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-brand-600 dark:text-white shadow-sm transition`;
+    }
+
+    /* ============================================================
+       1. IMAGE TOOLS LOGIC
+    ============================================================ */
+    let loadedImg = null;
+    let origFileSize = 0;
+    let origFileName = 'image';
+    let origRatio = 1;
+
+    const imgInput = document.getElementById('img-file-input');
+    const imgWidth = document.getElementById('img-width');
+    const imgHeight = document.getElementById('img-height');
+    const imgAspect = document.getElementById('img-aspect');
+    const imgFormat = document.getElementById('img-format');
+    const imgQuality = document.getElementById('img-quality');
+    const imgQualityVal = document.getElementById('img-quality-val');
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / 1048576).toFixed(2) + ' MB';
+    }
+
+    imgInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      origFileSize = file.size;
+      origFileName = file.name.replace(/\.[^/.]+$/, '');
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          loadedImg = img;
+          origRatio = img.width / img.height;
+          document.getElementById('img-preview').src = ev.target.result;
+          document.getElementById('img-orig-dims').textContent = `${img.width} × ${img.height} px`;
+          document.getElementById('img-orig-size').textContent = formatBytes(origFileSize);
+          imgWidth.value = img.width;
+          imgHeight.value = img.height;
+          document.getElementById('img-workspace').classList.remove('hidden');
+          updateImageEstimate();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    imgWidth.addEventListener('input', () => {
+      if (imgAspect.checked && loadedImg && imgWidth.value > 0) {
+        imgHeight.value = Math.round(imgWidth.value / origRatio);
+      }
+      updateImageEstimate();
+    });
+    imgHeight.addEventListener('input', () => {
+      if (imgAspect.checked && loadedImg && imgHeight.value > 0) {
+        imgWidth.value = Math.round(imgHeight.value * origRatio);
+      }
+      updateImageEstimate();
+    });
+    imgFormat.addEventListener('change', () => {
+      const isPng = imgFormat.value === 'image/png';
+      document.getElementById('img-quality-wrap').style.opacity = isPng ? '0.45' : '1';
+      updateImageEstimate();
+    });
+    imgQuality.addEventListener('input', () => {
+      imgQualityVal.textContent = imgQuality.value + '%';
+      updateImageEstimate();
+    });
+
+    function renderToCanvas() {
+      const canvas = document.createElement('canvas');
+      const w = Math.max(1, parseInt(imgWidth.value) || loadedImg.width);
+      const h = Math.max(1, parseInt(imgHeight.value) || loadedImg.height);
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(loadedImg, 0, 0, w, h);
+      return canvas;
+    }
+
+    function updateImageEstimate() {
+      if (!loadedImg) return;
+      const canvas = renderToCanvas();
+      const format = imgFormat.value;
+      const q = parseInt(imgQuality.value) / 100;
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        document.getElementById('img-new-size').textContent = formatBytes(blob.size);
+        const saved = Math.round(((origFileSize - blob.size) / origFileSize) * 100);
+        const badge = document.getElementById('img-savings-badge');
+        if (saved >= 0) {
+          badge.textContent = `${saved}% saved`;
+          badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400';
+        } else {
+          badge.textContent = `+${Math.abs(saved)}% larger`;
+          badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400';
+        }
+      }, format, q);
+    }
+
+    document.getElementById('img-download-btn').addEventListener('click', () => {
+      if (!loadedImg) return;
+      const canvas = renderToCanvas();
+      const format = imgFormat.value;
+      const ext = format.split('/')[1];
+      const q = parseInt(imgQuality.value) / 100;
+      canvas.toBlob((blob) => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${origFileName}-toolboxpro.${ext}`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Image downloaded successfully!');
+      }, format, q);
+    });
+
+    /* ============================================================
+       2. YOUTUBE TOOLS LOGIC
+    ============================================================ */
+    function extractYouTubeId(url) {
+      const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/;
+      const match = url.match(regExp);
+      return match ? match[1] : null;
+    }
+
+    function fetchYouTubeThumbnails() {
+      const url = document.getElementById('yt-url-input').value.trim();
+      const err = document.getElementById('yt-thumb-error');
+      const res = document.getElementById('yt-thumb-results');
+      const id = extractYouTubeId(url);
+      if (!id) {
+        err.textContent = 'Invalid YouTube URL. Please paste a valid watch, youtu.be, or shorts link.';
+        err.classList.remove('hidden');
+        res.classList.add('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      const sizes = [
+        { label: 'MaxRes HD (1280×720)', file: 'maxresdefault.jpg' },
+        { label: 'SD Standard (640×480)', file: 'sddefault.jpg' },
+        { label: 'HQ High (480×360)', file: 'hqdefault.jpg' },
+        { label: 'MQ Medium (320×180)', file: 'mqdefault.jpg' }
+      ];
+      res.innerHTML = sizes.map(s => {
+        const imgUrl = `https://img.youtube.com/vi/${id}/${s.file}`;
+        return `
+          <div class="rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden bg-slate-50 dark:bg-slate-800">
+            <img src="${imgUrl}" alt="${s.label}" class="w-full h-40 object-cover bg-slate-200 dark:bg-slate-900" onerror="this.src='https://placehold.co/640x360/1e293b/94a3b8?text=Not+Available'" />
+            <div class="p-3 flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">${s.label}</span>
+              <a href="${imgUrl}" target="_blank" rel="noopener" download="${id}-${s.file}" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">Open / Save</a>
+            </div>
+          </div>
+        `;
+      }).join('');
+      res.classList.remove('hidden');
+      showToast('Thumbnails loaded!');
+    }
+
+    function generateYouTubeTags() {
+      const kw = document.getElementById('yt-keyword-input').value.trim();
+      const niche = document.getElementById('yt-niche-select').value;
+      if (!kw) {
+        showToast('Please enter a video topic or keyword.', 'error');
+        return;
+      }
+      const nicheExtras = {
+        general: ['viral', 'trending', 'tips', 'guide', 'explained', 'best'],
+        music: ['lofi', 'chill beats', 'study music', 'relaxing music', 'instrumental', 'playlist'],
+        tech: ['tech review', 'ai tools', 'software', 'productivity', 'gadgets', 'future tech'],
+        tutorial: ['step by step', 'for beginners', 'how to', 'full guide', 'easy tutorial', 'tips and tricks'],
+        gaming: ['gameplay', 'walkthrough', 'pro tips', 'highlights', 'funny moments', 'gaming']
+      };
+      const base = kw.toLowerCase();
+      const tags = [
+        base,
+        `${base} 2026`,
+        `how to ${base}`,
+        `best ${base}`,
+        `${base} tutorial`,
+        `${base} tips`,
+        `${base} guide`,
+        `${base} for beginners`,
+        ...nicheExtras[niche].map(e => `${base} ${e}`),
+        ...nicheExtras[niche]
+      ];
+      const uniqueTags = [...new Set(tags)];
+      document.getElementById('yt-tags-text').value = uniqueTags.join(', ');
+      const slug = base.replace(/[^a-z0-9]+/g, '');
+      document.getElementById('yt-hashtags-text').value = `#${slug} #${niche} #youtube #viral #trending`;
+      document.getElementById('yt-tags-output').classList.remove('hidden');
+      showToast('SEO tags generated!');
+    }
+
+    /* ============================================================
+       3. CALCULATORS LOGIC
+    ============================================================ */
+    function calculateLoan() {
+      const P = parseFloat(document.getElementById('loan-amount').value) || 0;
+      const annualRate = parseFloat(document.getElementById('loan-rate').value) || 0;
+      const years = parseFloat(document.getElementById('loan-years').value) || 1;
+      const r = annualRate / 100 / 12;
+      const n = years * 12;
+      let monthly = 0;
+      if (r === 0) {
+        monthly = P / n;
+      } else {
+        monthly = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      }
+      const total = monthly * n;
+      const interest = Math.max(0, total - P);
+      const pPct = total > 0 ? Math.round((P / total) * 100) : 0;
+      const iPct = 100 - pPct;
+
+      document.getElementById('loan-monthly').textContent = '$' + monthly.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('loan-interest').textContent = '$' + Math.round(interest).toLocaleString();
+      document.getElementById('loan-total').textContent = '$' + Math.round(total).toLocaleString();
+      document.getElementById('loan-p-pct').textContent = pPct + '%';
+      document.getElementById('loan-i-pct').textContent = iPct + '%';
+      document.getElementById('loan-bar-principal').style.width = pPct + '%';
+    }
+
+    function calculateDiscount() {
+      const price = parseFloat(document.getElementById('disc-price').value) || 0;
+      const pct = Math.min(100, Math.max(0, parseFloat(document.getElementById('disc-pct').value) || 0));
+      const tax = Math.max(0, parseFloat(document.getElementById('disc-tax').value) || 0);
+      const saved = price * (pct / 100);
+      const afterDisc = price - saved;
+      const finalPrice = afterDisc * (1 + tax / 100);
+
+      document.getElementById('disc-final').textContent = '$' + finalPrice.toFixed(2);
+      document.getElementById('disc-saved').textContent = '$' + saved.toFixed(2);
+    }
+
+    let bmiUnit = 'metric';
+    function setBmiUnit(unit) {
+      bmiUnit = unit;
+      document.getElementById('bmi-metric-fields').classList.toggle('hidden', unit !== 'metric');
+      document.getElementById('bmi-imperial-fields').classList.toggle('hidden', unit !== 'imperial');
+      document.getElementById('bmi-unit-metric').className = unit === 'metric'
+        ? 'px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-brand-600 dark:text-white shadow-sm'
+        : 'px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300';
+      document.getElementById('bmi-unit-imperial').className = unit === 'imperial'
+        ? 'px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-brand-600 dark:text-white shadow-sm'
+        : 'px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300';
+      calculateBMI();
+    }
+
+    function calculateBMI() {
+      let bmi = 0;
+      if (bmiUnit === 'metric') {
+        const kg = parseFloat(document.getElementById('bmi-weight-kg').value) || 0;
+        const m = (parseFloat(document.getElementById('bmi-height-cm').value) || 1) / 100;
+        bmi = kg / (m * m);
+      } else {
+        const lbs = parseFloat(document.getElementById('bmi-weight-lbs').value) || 0;
+        const ft = parseFloat(document.getElementById('bmi-height-ft').value) || 0;
+        const inc = parseFloat(document.getElementById('bmi-height-in').value) || 0;
+        const totalIn = ft * 12 + inc || 1;
+        bmi = (lbs / (totalIn * totalIn)) * 703;
+      }
+      if (!isFinite(bmi) || bmi <= 0) return;
+
+      document.getElementById('bmi-score').textContent = bmi.toFixed(1);
+      const badge = document.getElementById('bmi-badge');
+      if (bmi < 18.5) {
+        badge.textContent = 'Underweight';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-400';
+      } else if (bmi < 25) {
+        badge.textContent = 'Normal Weight';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400';
+      } else if (bmi < 30) {
+        badge.textContent = 'Overweight';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400';
+      } else {
+        badge.textContent = 'Obese';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-400';
+      }
+      const markerPct = Math.min(98, Math.max(2, ((bmi - 15) / 25) * 100));
+      document.getElementById('bmi-marker').style.left = markerPct + '%';
+    }
+
+    // Initialize calculators
+    calculateLoan();
+    calculateDiscount();
+    calculateBMI();
+
+    /* ============================================================
+       4. TEXT TOOLS LOGIC
+    ============================================================ */
+    function updateTextStats() {
+      const text = document.getElementById('text-input').value;
+      const trimmed = text.trim();
+      const words = trimmed ? trimmed.split(/\s+/).length : 0;
+      const chars = text.length;
+      const noSpaces = text.replace(/\s+/g, '').length;
+      const sentences = trimmed ? trimmed.split(/[.!?]+/).filter(s => s.trim().length > 0).length : 0;
+      const paragraphs = trimmed ? trimmed.split(/\n+/).filter(p => p.trim().length > 0).length : 0;
+      const readTime = words === 0 ? '0m' : Math.max(1, Math.ceil(words / 200)) + 'm';
+
+      document.getElementById('stat-words').textContent = words;
+      document.getElementById('stat-chars').textContent = chars;
+      document.getElementById('stat-nospaces').textContent = noSpaces;
+      document.getElementById('stat-sentences').textContent = sentences;
+      document.getElementById('stat-paragraphs').textContent = paragraphs;
+      document.getElementById('stat-readtime').textContent = readTime;
+    }
+
+    function transformText(type) {
+      const el = document.getElementById('text-input');
+      let val = el.value;
+      switch (type) {
+        case 'upper': el.value = val.toUpperCase(); break;
+        case 'lower': el.value = val.toLowerCase(); break;
+        case 'title':
+          el.value = val.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+          break;
+        case 'sentence':
+          el.value = val.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g, c => c.toUpperCase());
+          break;
+        case 'spaces':
+          el.value = val.replace(/[ \t]+/g, ' ').replace(/\n\s*\n/g, '\n\n').trim();
+          break;
+        case 'clear':
+          el.value = '';
+          break;
+      }
+      updateTextStats();
+    }
+
+    /* ============================================================
+       5. MANDATORY ADSENSE PAGES MODAL
+    ============================================================ */
+    const legalContent = {
+      about: {
+        title: 'About ToolBox Pro',
+        html: `
+          <p>Welcome to <strong>ToolBox Pro</strong>, your free, all-in-one destination for fast, reliable, and privacy-focused online micro-tools.</p>
+          <p>We built ToolBox Pro for content creators, students, marketers, and everyday users who need quick utilities—such as image resizing and WebP conversion, YouTube thumbnail downloads, SEO tag generation, financial and health calculators, and text formatting—without annoying sign-ups or slow server uploads.</p>
+          <p><strong>Privacy First:</strong> All tools run 100% locally inside your web browser using modern HTML5 technology. Your files and text are never uploaded to or stored on any external server.</p>
+        `
+      },
+      contact: {
+        title: 'Contact Us',
+        html: `
+          <p>Have a suggestion for a new tool, found a bug, or have a business inquiry? Send us a message using the form below.</p>
+          <form onsubmit="event.preventDefault(); showToast('Thank you! Your message has been sent.'); closeLegalModal();" class="space-y-3 mt-4">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Your Name</label>
+              <input type="text" required placeholder="John Doe" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Email Address</label>
+              <input type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Message</label>
+              <textarea rows="4" required placeholder="How can we help?" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"></textarea>
+            </div>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition">Send Message</button>
+          </form>
+        `
+      },
+      privacy: {
+        title: 'Privacy Policy',
+        html: `
+          <p><strong>Effective Date:</strong> December 2026</p>
+          <p>At <strong>ToolBox Pro</strong>, accessible from this website, the privacy of our visitors is one of our main priorities. This Privacy Policy document outlines the types of information that is collected and recorded by ToolBox Pro and how we use it.</p>
+          <h4 class="font-bold text-slate-900 dark:text-white pt-2">1. Local Browser Processing</h4>
+          <p>All image processing, text editing, and calculator tools operate entirely within your local web browser. We do not upload, store, or transmit your uploaded images or entered text to any remote server.</p>
+          <h4 class="font-bold text-slate-900 dark:text-white pt-2">2. Cookies & Google AdSense</h4>
+          <p>We use third-party advertising companies, including <strong>Google AdSense</strong>, to serve ads when you visit our website. Google uses cookies (such as the DART cookie) to serve ads to users based on their visit to our site and other sites on the Internet. Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener" class="text-brand-600 underline">Google Ads Settings</a>.</p>
+          <h4 class="font-bold text-slate-900 dark:text-white pt-2">3. Consent</h4>
+          <p>By using our website, you hereby consent to our Privacy Policy and agree to its terms.</p>
+        `
+      }
+    };
+
+    function openLegalModal(page) {
+      const data = legalContent[page];
+      if (!data) return;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-body').innerHTML = data.html;
+      document.getElementById('legal-modal').classList.remove('hidden');
+    }
+    function closeLegalModal() {
+      document.getElementById('legal-modal').classList.add('hidden');
+    }
+    document.getElementById('legal-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'legal-modal') closeLegalModal();
+    });
+  </script>
+</body>
+</html>
