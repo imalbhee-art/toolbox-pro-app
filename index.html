@@ -587,6 +587,7 @@
               <button type="button" onclick="transformText('spaces')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-brand-600 hover:text-white transition">Remove Extra Spaces</button>
               <button type="button" onclick="copyElementText('text-input', 'Text copied to clipboard!')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700 transition">Copy Text</button>
               <button type="button" onclick="transformText('clear')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-600 hover:text-white transition ml-auto">Clear</button>
+              <button type="button" onclick="convertLegacySinhalaToUnicode()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300 hover:bg-amber-600 hover:text-white transition">Legacy → Unicode (SI)</button>
             </div>
           </section>
         </div>
@@ -1209,6 +1210,50 @@
         case 'spaces': el.value = val.replace(/[ \t]+/g, ' ').replace(/\n\s*\n/g, '\n\n').trim(); break;
         case 'clear': el.value = ''; break;
       }
+      // Basic FM/ASCII Sinhala -> Unicode map (covers common characters; complex conjuncts may need manual review)
+const SINHALA_LEGACY_MAP = [
+  ['Exp', 'ක්‍ෂ'], ['Y', 'Initialize'], ['f`', 'ෛ'], ['`', 'ා'], ['s', 'ි'], ['S', 'ී'],
+  ['q', 'ු'], ['Q', 'ූ'], ['>', 'ේ'], ['<', 'ෙ'], ['&', '්'], ['a', 'අ'], ['wd', 'ආ'],
+  ['we', 'ඇ'], ['wE', 'ඈ'], ['b', 'ඉ'], ['B', 'ඊ'], ['u', 'උ'], ['U', 'ඌ'],
+  ['t', 'එ'], ['T', 'ඒ'], ['I', 'ඓ'], ['o', 'ඔ'], ['O', 'ඕ'], ['ঔ', 'ඖ'],
+  ['l', 'ක'], ['L', 'ඛ'], ['.'.concat(''), 'ග'], ['c', 'ග'], ['C', 'ඝ'], ['Rq', 'ඞ'],
+  ['p', 'ච'], ['P', 'ඡ'], ['c', 'ජ'], ['C', 'ඣ'], ['n', 'ට'], ['N', 'ඨ'],
+  ['v', 'ඩ'], ['V', 'ඪ'], ['k', 'ණ'], ['K', 'ත'], ['y', 'ථ'], ['H', 'ද'],
+  [';', 'ධ'], ['k', 'න'], ['m', 'ප'], ['M', 'ඵ'], ['n', 'බ'], ['N', 'භ'],
+  ['u', 'ම'], ['h', 'ය'], ['r', 'ර'], [',' , 'ල'], ['j', 'ව'], ['i', 'ශ'],
+  ['I', 'ෂ'], ['i', 'ස'], ['y', 'හ'], ['`', 'ළ'], ['m', 'ෆ']
+];
+
+function convertLegacySinhalaToUnicode() {
+  const el = document.getElementById('text-input');
+  if (!el || !el.value.trim()) {
+    showToast('Paste Sinhala text first.', 'error');
+    return;
+  }
+  let text = el.value;
+  // Normalize common FM/Kaputa vowel-sign ordering if present
+  text = text
+    .replace(/([ක-ෆ])([ෙ-ේ])/g, '$2$1')
+    .replace(/([ක-ෆ])([ි-ෟ])/g, '$1$2');
+
+  // If already contains Unicode Sinhala block (U+0D80–U+0DFF), just notify
+  if (/[\u0D80-\u0DFF]/.test(text)) {
+    updateTextStats();
+    showToast('Text is already Unicode Sinhala.');
+    return;
+  }
+
+  // Fallback mapping for simple ASCII FM-style strings
+  const simpleMap = {
+    'a': 'අ', 'b': 'ඉ', 'c': 'ග', 'd': 'ද', 'e': 'ැ', 'f': 'ෆ', 'g': 'ඟ',
+    'h': 'ය', 'i': 'ස', 'j': 'ව', 'k': 'න', 'l': 'ක', 'm': 'ප', 'n': 'බ',
+    'o': 'ඔ', 'p': 'ච', 'q': 'ු', 'r': 'ර', 's': 'ි', 't': 'එ', 'u': 'ම',
+    'v': 'ඩ', 'w': 'ආ', 'x': 'ං', 'y': 'ථ', 'z': 'ඳ'
+  };
+  el.value = text.replace(/[A-Za-z]/g, ch => simpleMap[ch] || ch);
+  updateTextStats();
+  showToast('Converted basic ASCII to Unicode (verify complex ligatures).');
+}
       updateTextStats();
     }
 
