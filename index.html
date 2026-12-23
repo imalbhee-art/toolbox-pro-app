@@ -1083,15 +1083,24 @@
 }
 
     function calculateDiscount() {
-      const price = parseFloat(document.getElementById('disc-price').value) || 0;
-      const pct = Math.min(100, Math.max(0, parseFloat(document.getElementById('disc-pct').value) || 0));
-      const tax = Math.max(0, parseFloat(document.getElementById('disc-tax').value) || 0);
-      const saved = price * (pct / 100);
-      const finalPrice = (price - saved) * (1 + tax / 100);
+  const curSelect = document.getElementById('disc-currency');
+  const symbol = curSelect
+    ? curSelect.options[curSelect.selectedIndex].getAttribute('data-symbol')
+    : '$';
 
-      document.getElementById('disc-final').textContent = '$' + finalPrice.toFixed(2);
-      document.getElementById('disc-saved').textContent = '$' + saved.toFixed(2);
-    }
+  const labelEl = document.getElementById('disc-price-label');
+  if (labelEl) labelEl.textContent = `Original Price (${symbol.trim()})`;
+
+  const price = parseFloat(document.getElementById('disc-price').value) || 0;
+  const pct = Math.min(100, Math.max(0, parseFloat(document.getElementById('disc-pct').value) || 0));
+  const tax = Math.max(0, parseFloat(document.getElementById('disc-tax').value) || 0);
+  const saved = price * (pct / 100);
+  const afterDisc = price - saved;
+  const finalPrice = afterDisc * (1 + tax / 100);
+
+  document.getElementById('disc-final').textContent = symbol + finalPrice.toFixed(2);
+  document.getElementById('disc-saved').textContent = symbol + saved.toFixed(2);
+}
 
     let bmiUnit = 'metric';
     function setBmiUnit(unit) {
