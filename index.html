@@ -1181,17 +1181,27 @@
     calculateBMI();
 
     /* 4. TEXT TOOLS LOGIC */
-  function getSelectedLocale() {
+ function getSelectedLocale() {
   const sel = document.getElementById('text-locale')?.value || 'auto';
-  return sel === 'auto' ? (navigator.language || undefined) : sel;
+  if (sel === 'auto') {
+    return navigator.language || 'en-US';
+  }
+  return sel;
+}
+
+function isRtlLocale(localeOrSel) {
+  const val = String(localeOrSel || '').toLowerCase();
+  return ['ar', 'he', 'fa', 'ur', 'ps', 'sd', 'ug'].some(
+    (code) => val === code || val.startsWith(code + '-')
+  );
 }
 
 function applyTextLocale() {
   const sel = document.getElementById('text-locale')?.value || 'auto';
   const area = document.getElementById('text-input');
   const badge = document.getElementById('text-dir-badge');
-  const rtlLangs = ['ar', 'he', 'fa', 'ur'];
-  const isRtl = rtlLangs.some((code) => sel.toLowerCase().startsWith(code));
+  const effective = sel === 'auto' ? (navigator.language || '') : sel;
+  const isRtl = isRtlLocale(effective);
 
   if (area) {
     area.lang = sel === 'auto' ? '' : sel;
@@ -1203,11 +1213,27 @@ function applyTextLocale() {
   updateTextStats();
 }
 
+function createSegmenter(locale, granularity) {
+  if (typeof Intl === 'undefined' || typeof Intl.Segmenter !== 'function') {
+    return null;
+  }
+  try {
+    return new Intl.Segmenter(locale, { granularity });
+  } catch (_) {
+    try {
+      return new Intl.Segmenter(undefined, { granularity });
+    } catch (__) {
+      return null;
+    }
+  }
+}
+
 function countWordsUniversal(text, locale) {
   const trimmed = text.trim();
   if (!trimmed) return 0;
-  if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
-    const seg = new Intl.Segmenter(locale, { granularity: 'word' });
+
+  const seg = createSegmenter(locale, 'word');
+  if (seg) {
     let count = 0;
     for (const part of seg.segment(trimmed)) {
       if (part.isWordLike) count++;
@@ -1220,15 +1246,16 @@ function countWordsUniversal(text, locale) {
 function countSentencesUniversal(text, locale) {
   const trimmed = text.trim();
   if (!trimmed) return 0;
-  if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
-    const seg = new Intl.Segmenter(locale, { granularity: 'sentence' });
+
+  const seg = createSegmenter(locale, 'sentence');
+  if (seg) {
     let count = 0;
     for (const part of seg.segment(trimmed)) {
       if (part.segment.trim().length > 0) count++;
     }
     return count;
   }
-  return trimmed.split(/[.!?।۔]+/).filter((s) => s.trim().length > 0).length;
+  return trimmed.split(/[.!?।۔؟]+/).filter((s) => s.trim().length > 0).length;
 }
 
 function updateTextStats() {
@@ -1248,7 +1275,7 @@ function updateTextStats() {
 
   const setText = (id, val) => {
     const el = document.getElementById(id);
-    if (el) el.textContent = val;
+    if (el) el.textContent = String(val);
   };
 
   setText('stat-words', words);
@@ -1266,33 +1293,41 @@ function transformText(type) {
   const locale = getSelectedLocale();
   const val = el.value || '';
 
+  const safeUpper = (str) => {
+    try { return str.toLocaleUpperCase(locale); } catch (_) { return str.toUpperCase(); }
+  };
+  const safeLower = (str) => {
+    try { return str.toLocaleLowerCase(locale); } catch (_) { return str.toLowerCase(); }
+  };
+
   switch (type) {
     case 'upper':
-      el.value = val.toLocaleUpperCase(locale);
+      el.value = safeUpper(val);
       break;
     case 'lower':
-      el.value = val.toLocaleLowerCase(locale);
+      el.value = safeLower(val);
       break;
-    case 'title':
-      if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
-        const seg = new Intl.Segmenter(locale, { granularity: 'word' });
+    case 'title': {
+      const seg = createSegmenter(locale, 'word');
+      if (seg) {
         let out = '';
         for (const part of seg.segment(val)) {
           if (part.isWordLike) {
             const chars = [...part.segment];
-            out += chars[0].toLocaleUpperCase(locale) + chars.slice(1).join('').toLocaleLowerCase(locale);
+            out += safeUpper(chars[0]) + safeLower(chars.slice(1).join(''));
           } else {
             out += part.segment;
           }
         }
         el.value = out;
       } else {
-        el.value = val.toLocaleLowerCase(locale).replace(/(^|\s)\S/g, (m) => m.toLocaleUpperCase(locale));
+        el.value = safeLower(val).replace(/(^|\s)\S/g, (m) => safeUpper(m));
       }
       break;
-    case 'sentence':
-      if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
-        const seg = new Intl.Segmenter(locale, { granularity: 'sentence' });
+    }
+    case 'sentence': {
+      const seg = createSegmenter(locale, 'sentence');
+      if (seg) {
         let out = '';
         for (const part of seg.segment(val)) {
           const s = part.segment;
@@ -1302,14 +1337,15 @@ function transformText(type) {
           } else {
             const rest = s.slice(idx);
             const chars = [...rest];
-            out += s.slice(0, idx) + chars[0].toLocaleUpperCase(locale) + chars.slice(1).join('').toLocaleLowerCase(locale);
+            out += s.slice(0, idx) + safeUpper(chars[0]) + safeLower(chars.slice(1).join(''));
           }
         }
         el.value = out;
       } else {
-        el.value = val.toLocaleLowerCase(locale);
+        el.value = safeLower(val);
       }
       break;
+    }
     case 'spaces':
       el.value = val.replace(/[^\S\r\n]+/g, ' ').replace(/\n\s*\n/g, '\n\n').trim();
       break;
@@ -1360,23 +1396,19 @@ function convertLegacySinhalaToUnicode() {
 
   // Already Unicode Sinhala (U+0D80–U+0DFF)
   if (/[\u0D80-\u0DFF]/.test(text)) {
-    text = text
-      .replace(/([ක-ෆ])([ෙ-ේ])/g, '$2$1')
-      .replace(/([ක-ෆ])([ි-ෟ])/g, '$1$2');
-    el.value = text;
     updateTextStats();
     if (typeof showToast === 'function') showToast('Text is already Unicode Sinhala.');
     return;
   }
 
-  // Apply multi-character / symbol legacy replacements first
+  // Apply multi-character and non-letter symbol mappings first
   for (const [from, to] of SINHALA_LEGACY_MAP) {
     if (from.length > 1 || !/[A-Za-z]/.test(from)) {
       text = text.split(from).join(to);
     }
   }
 
-  // Fallback mapping for simple ASCII FM-style letters
+  // Basic ASCII consonant fallback (for simple FM-style strings; review ligatures manually)
   const simpleMap = {
     a: 'අ', b: 'ඉ', c: 'ග', d: 'ද', e: 'ැ', f: 'ෆ', g: 'ඟ',
     h: 'ය', i: 'ස', j: 'ව', k: 'න', l: 'ක', m: 'ප', n: 'බ',
@@ -1390,6 +1422,20 @@ function convertLegacySinhalaToUnicode() {
     showToast('Converted basic ASCII to Unicode (verify complex ligatures).');
   }
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+  const localeEl = document.getElementById('text-locale');
+  const inputEl = document.getElementById('text-input');
+  if (localeEl && !localeEl.dataset.bound) {
+    localeEl.dataset.bound = '1';
+    localeEl.addEventListener('change', applyTextLocale);
+  }
+  if (inputEl && !inputEl.dataset.bound) {
+    inputEl.dataset.bound = '1';
+    inputEl.addEventListener('input', updateTextStats);
+  }
+  applyTextLocale();
+});
 
     /* 5. NEW NAVBAR UTILITIES (QR / COLOR / JSON / PRESET) */
     window.showMainUtility = function (panelId, btn) {
