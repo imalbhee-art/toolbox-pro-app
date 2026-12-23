@@ -174,23 +174,35 @@
 
     <!-- Primary Tool Category Selector Tabs -->
     <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8" role="tablist">
-      <button id="tab-btn-image" type="button" onclick="switchMainTab('image')" class="main-tab-btn px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl font-semibold text-sm flex items-center gap-2 transition shadow-sm bg-brand-600 text-white border border-brand-600">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-        Image Tools
-      </button>
-      <button id="tab-btn-youtube" type="button" onclick="switchMainTab('youtube')" class="main-tab-btn px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl font-semibold text-sm flex items-center gap-2 transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-brand-500">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-        YouTube Tools
-      </button>
-      <button id="tab-btn-calculators" type="button" onclick="switchMainTab('calculators')" class="main-tab-btn px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl font-semibold text-sm flex items-center gap-2 transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-brand-500">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-        Calculators
-      </button>
-      <button id="tab-btn-text" type="button" onclick="switchMainTab('text')" class="main-tab-btn px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl font-semibold text-sm flex items-center gap-2 transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-brand-500">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7"/></svg>
-        Text Tools
-      </button>
-    </div>
+  <button id="tab-btn-image" type="button" onclick="switchMainTab('image')" class="main-tab-btn px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl font-semibold text-sm flex items-center gap-2 transition shadow-sm bg-brand-600 text-white border border-brand-600">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+    Image Tools
+  </button>
+  <button id="tab-btn-youtube" type="button" onclick="switchMainTab('youtube')" class="main-tab-btn px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl font-semibold text-sm flex items-center gap-2 transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-brand-500">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+    YouTube Tools
+  </button>
+  <button id="tab-btn-calculators" type="button" onclick="switchMainTab('calculators')" class="main-tab-btn px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl font-semibold text-sm flex items-center gap-2 transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-brand-500">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+    Calculators
+  </button>
+  <button id="tab-btn-text" type="button" onclick="switchMainTab('text')" class="main-tab-btn px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl font-semibold text-sm flex items-center gap-2 transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-brand-500">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7"/></svg>
+    Text Tools
+  </button>
+  <button id="tab-btn-qr" type="button" onclick="showMainUtility('util-qr', this)" class="main-tab-btn main-util-btn px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl font-semibold text-sm flex items-center gap-2 transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-brand-500">
+    QR Code
+  </button>
+  <button id="tab-btn-color" type="button" onclick="showMainUtility('util-color', this)" class="main-tab-btn main-util-btn px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl font-semibold text-sm flex items-center gap-2 transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-brand-500">
+    Color &amp; HEX
+  </button>
+  <button id="tab-btn-json" type="button" onclick="showMainUtility('util-json', this)" class="main-tab-btn main-util-btn px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl font-semibold text-sm flex items-center gap-2 transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-brand-500">
+    JSON / Base64
+  </button>
+  <button id="tab-btn-preset" type="button" onclick="showMainUtility('util-preset', this)" class="main-tab-btn main-util-btn px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl font-semibold text-sm flex items-center gap-2 transition bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-brand-500">
+    Image Preset
+  </button>
+</div>
 
     <!-- Layout Grid: Active Tool + Sidebar Ad -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
