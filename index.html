@@ -1036,25 +1036,36 @@
     }
 
     /* 3. CALCULATORS LOGIC */
-    function calculateLoan() {
-      const P = parseFloat(document.getElementById('loan-amount').value) || 0;
-      const annualRate = parseFloat(document.getElementById('loan-rate').value) || 0;
-      const years = parseFloat(document.getElementById('loan-years').value) || 1;
-      const r = annualRate / 100 / 12;
-      const n = years * 12;
-      const monthly = r === 0 ? P / n : (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-      const total = monthly * n;
-      const interest = Math.max(0, total - P);
-      const pPct = total > 0 ? Math.round((P / total) * 100) : 0;
-      const iPct = 100 - pPct;
+   function calculateLoan() {
+  const curSelect = document.getElementById('loan-currency');
+  const symbol = curSelect
+    ? curSelect.options[curSelect.selectedIndex].getAttribute('data-symbol')
+    : '$';
 
-      document.getElementById('loan-monthly').textContent = '$' + monthly.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById('loan-interest').textContent = '$' + Math.round(interest).toLocaleString();
-      document.getElementById('loan-total').textContent = '$' + Math.round(total).toLocaleString();
-      document.getElementById('loan-p-pct').textContent = pPct + '%';
-      document.getElementById('loan-i-pct').textContent = iPct + '%';
-      document.getElementById('loan-bar-principal').style.width = pPct + '%';
-    }
+  const labelEl = document.getElementById('loan-amount-label');
+  if (labelEl) labelEl.textContent = `Loan Amount (${symbol.trim()})`;
+
+  const P = parseFloat(document.getElementById('loan-amount').value) || 0;
+  const annualRate = parseFloat(document.getElementById('loan-rate').value) || 0;
+  const years = parseFloat(document.getElementById('loan-years').value) || 1;
+  const r = annualRate / 100 / 12;
+  const n = years * 12;
+  const monthly = r === 0 ? P / n : (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+  const total = monthly * n;
+  const interest = Math.max(0, total - P);
+  const pPct = total > 0 ? Math.round((P / total) * 100) : 0;
+  const iPct = 100 - pPct;
+
+  document.getElementById('loan-monthly').textContent =
+    symbol + monthly.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  document.getElementById('loan-interest').textContent =
+    symbol + Math.round(interest).toLocaleString();
+  document.getElementById('loan-total').textContent =
+    symbol + Math.round(total).toLocaleString();
+  document.getElementById('loan-p-pct').textContent = pPct + '%';
+  document.getElementById('loan-i-pct').textContent = iPct + '%';
+  document.getElementById('loan-bar-principal').style.width = pPct + '%';
+}
 
     function calculateDiscount() {
       const price = parseFloat(document.getElementById('disc-price').value) || 0;
